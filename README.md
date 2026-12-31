@@ -33,7 +33,8 @@ just change the `.env` URLs. The privacy badge flips to
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Every `.env` variable, retrieval tuning, privacy-mode logic |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Server install, systemd/launchd services, firewall, backups, troubleshooting |
 | [docs/EVALUATION.md](docs/EVALUATION.md) | Golden-set schema, metrics, tuning workflow |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Step 2 (voice) and Step 3 (scale) plans |
+| [docs/SPECS.md](docs/SPECS.md) | Hardware tiers (pilot / department / org), client requirements, feature-option matrix |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Step 2 (voice), Step 3 (scale), Step 4 (See & Tutor), Step 5 (Avatar) plans + R&D pipeline |
 
 ## Quick start
 
