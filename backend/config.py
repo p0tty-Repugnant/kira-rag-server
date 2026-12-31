@@ -56,6 +56,12 @@ class Settings:
     host: str = _env("KIRA_HOST", "0.0.0.0")
     port: int = int(_env("KIRA_PORT", "8095"))
     max_upload_mb: int = int(_env("KIRA_MAX_UPLOAD_MB", "100"))
+    # Extra origins allowed to open the /ws/voice WebSocket (comma-separated).
+    allowed_origins: tuple[str, ...] = tuple(
+        origin.strip().rstrip("/").lower()
+        for origin in _env("KIRA_ALLOWED_ORIGINS", "").split(",")
+        if origin.strip()
+    )
 
     # --- LLM (OpenAI-compatible chat completions) ------------------------
     llm_base_url: str = _env("KIRA_LLM_BASE_URL", "http://127.0.0.1:11434/v1")

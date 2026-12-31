@@ -11,6 +11,7 @@ working default — `.env` is optional for a same-machine llama-swap setup.
 | `KIRA_HOST` | `0.0.0.0` | Bind address. Keep `0.0.0.0` for LAN access. |
 | `KIRA_PORT` | `8095` | Port. Change if 8095 is taken. |
 | `KIRA_MAX_UPLOAD_MB` | `100` | Max upload size per document. Bodies are streamed in 1 MiB chunks; oversized uploads get `413`. |
+| `KIRA_ALLOWED_ORIGINS` | _(empty)_ | Extra comma-separated origins allowed to open `/ws/voice` (for example `https://kira.example.com` behind a reverse proxy). Same-host and loopback origins are always allowed; other origins are rejected during the WebSocket handshake. |
 
 ## LLM (OpenAI-compatible chat completions)
 

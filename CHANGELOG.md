@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **WebSocket Origin check**: `/ws/voice` now validates the `Origin` header
+  before accepting the handshake (CSWSH hardening). Same-host and loopback
+  origins are allowed, other origins are rejected with HTTP 403 / close code
+  `1008`, and extra origins can be allowed with `KIRA_ALLOWED_ORIGINS`.
+  Requests without an `Origin` header (non-browser clients) are still allowed.
+
 ## [0.1.1] - 2026-12-30
 
 Post-release audit fixes (first tag after the v0.1.0 public launch).

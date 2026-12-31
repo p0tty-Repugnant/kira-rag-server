@@ -11,6 +11,7 @@ import asyncio
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import urlparse
 
 from fastapi import FastAPI, File, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
@@ -224,8 +225,43 @@ async def delete_document(name: str) -> dict:
 #   server -> {"type": "tts_begin"} / {"type": "tts_audio", "chunk_b64": ...} / {"type": "tts_done"}
 # ---------------------------------------------------------------------------
 
+_LOOPBACK_HOSTNAMES = {"localhost", "127.0.0.1", "::1"}
+
+
+def _origin_allowed(
+    origin: str | None,
+    host: str | None,
+    allowed_origins: tuple[str, ...] = (),
+) -> bool:
+    """Check the WebSocket Origin header to block cross-site hijacking (CSWSH).
+
+    Browsers always send Origin on a WebSocket handshake; non-browser clients
+    usually omit it, so a missing header is allowed. A present Origin must be
+    http(s) and either match the Host the page was served from (same-origin
+    access on localhost or a LAN address), be a loopback origin, or be listed
+    in KIRA_ALLOWED_ORIGINS. Opaque ("null") origins are always rejected.
+    """
+    if not origin:
+        return True  # non-browser clients do not send Origin
+    parsed = urlparse(origin.strip())
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return False
+    normalized = f"{parsed.scheme}://{parsed.netloc}".lower()
+    if normalized in allowed_origins:
+        return True
+    if (parsed.hostname or "").lower() in _LOOPBACK_HOSTNAMES:
+        return True
+    return bool(host) and parsed.netloc.lower() == host.strip().lower()
+
+
 @app.websocket("/ws/voice")
 async def voice_ws(ws: WebSocket) -> None:
+    origin = ws.headers.get("origin")
+    host = ws.headers.get("host")
+    if not _origin_allowed(origin, host, settings.allowed_origins):
+        log.warning("voice websocket rejected: origin=%r host=%r", origin, host)
+        await ws.close(code=1008)
+        return
     await ws.accept()
     await ws.send_json({"type": "ready", "stub": True, "message": VOICE_STUB_MESSAGE})
     try:
