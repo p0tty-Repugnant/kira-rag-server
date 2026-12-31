@@ -92,6 +92,14 @@ through it."*
   deliberate act; server-side ALL OFF kill; CSWSH guard on `/ws/vision`;
   cloud vision fallback flips the privacy badge and defaults OFF for
   workplace documents.
+- **R&D status: capture + ingest complete (private kiosk).** Private 4b
+  (capture scope: full/window/region + rect overlay) and 4c (`/ws/vision`:
+  consent-gated, change-detected frame stream with rate/size caps and an
+  in-memory ring) are implemented and tested there — the ports above are
+  reference ports, not designs. Private 4d also produced a commentary loop
+  over the same pipe (spontaneous one-or-two-sentence spoken reactions under
+  a SILENT contract, reusing the voice pipeline + avatar lip-sync) — a
+  candidate for this step's live mode or Step 5 presence when ported.
 - **Depends on**: Step 2 (voice for interactive tutoring), a VL model,
   Step 3 per-user document mode (ingestion space).
 
